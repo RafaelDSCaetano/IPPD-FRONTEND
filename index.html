@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador — Tarefas e Produtos</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Gerenciador de Recursos</h1>
+
+    <nav class="tabs" aria-label="Módulos">
+      <button type="button" class="tab-btn active" data-tab="tasks">Tarefas (/tasks)</button>
+      <button type="button" class="tab-btn" data-tab="products">Produtos (/products)</button>
+    </nav>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <!-- ========================================
+         MÓDULO 1: TAREFAS
+    ======================================== -->
+    <div id="tab-tasks" class="tab-content active">
+      <section class="formulario">
+        <h2>Nova tarefa</h2>
+
+        <form id="task-form">
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" name="descricao" placeholder="Digite a descrição da tarefa" required>
+
+          <label for="inicio">Início do intervalo</label>
+          <input type="number" id="inicio" name="inicio" value="1" required>
+
+          <label for="fim">Fim do intervalo</label>
+          <input type="number" id="fim" name="fim" value="1000" required>
+
+          <button type="submit" class="btn-cadastrar">Cadastrar tarefa</button>
+        </form>
+      </section>
+
+      <section class="listagem">
+        <h2>Tarefas cadastradas</h2>
+
+        <div id="task-list"></div>
+
+        <button type="button" id="refresh-tasks-button" class="btn-atualizar-lista">Atualizar lista</button>
+      </section>
+    </div>
+
+    <!-- ========================================
+         MÓDULO 2: PRODUTOS
+    ======================================== -->
+    <div id="tab-products" class="tab-content">
+      <section class="formulario">
+        <h2>Novo produto</h2>
+
+        <form id="product-form">
+          <label for="produto-nome">Nome</label>
+          <input type="text" id="produto-nome" name="nome" placeholder="Digite o nome do produto" required>
+
+          <label for="produto-preco">Preço (R$)</label>
+          <input type="number" id="produto-preco" name="preco" step="0.01" min="0" placeholder="0.00" required>
+
+          <label for="produto-categoria">Categoria</label>
+          <input type="text" id="produto-categoria" name="categoria" placeholder="Ex: Eletrônicos, Livros..." required>
+
+          <label for="produto-estoque">Estoque</label>
+          <input type="number" id="produto-estoque" name="estoque" min="0" value="0" required>
+
+          <button type="submit" class="btn-cadastrar">Cadastrar produto</button>
+        </form>
+      </section>
+
+      <section class="listagem">
+        <h2>Produtos cadastrados</h2>
+
+        <div id="product-list"></div>
+
+        <button type="button" id="refresh-products-button" class="btn-atualizar-lista">Atualizar lista</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL DE EDIÇÃO DE TAREFA -->
+  <div id="edit-task-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-task-modal-title">
+    <div class="modal-conteudo">
+      <h2 id="edit-task-modal-title">Editar tarefa</h2>
+
+      <form id="edit-task-form" class="modal-form">
+        <input type="hidden" id="edit-task-id">
+        <input type="hidden" id="edit-task-status">
+
+        <label for="edit-task-descricao">Descrição</label>
+        <input type="text" id="edit-task-descricao" required>
+
+        <label for="edit-task-inicio">Início</label>
+        <input type="number" id="edit-task-inicio" required>
+
+        <label for="edit-task-fim">Fim</label>
+        <input type="number" id="edit-task-fim" required>
+
+        <div class="modal-acoes">
+          <button type="submit" class="btn-salvar">Salvar alterações</button>
+          <button type="button" id="cancel-edit-task" class="btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE PRODUTO -->
+  <div id="edit-product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-product-modal-title">
+    <div class="modal-conteudo">
+      <h2 id="edit-product-modal-title">Editar produto</h2>
+
+      <form id="edit-product-form" class="modal-form">
+        <input type="hidden" id="edit-product-id">
+
+        <label for="edit-product-nome">Nome</label>
+        <input type="text" id="edit-product-nome" required>
+
+        <label for="edit-product-preco">Preço (R$)</label>
+        <input type="number" id="edit-product-preco" step="0.01" min="0" required>
+
+        <label for="edit-product-categoria">Categoria</label>
+        <input type="text" id="edit-product-categoria" required>
+
+        <label for="edit-product-estoque">Estoque</label>
+        <input type="number" id="edit-product-estoque" min="0" required>
+
+        <div class="modal-acoes">
+          <button type="submit" class="btn-salvar">Salvar alterações</button>
+          <button type="button" id="cancel-edit-product" class="btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

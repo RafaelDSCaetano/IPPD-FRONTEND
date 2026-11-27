@@ -1,0 +1,291 @@
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  color: #222;
+}
+
+.container {
+  max-width: 820px;
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+  margin-top: 0;
+}
+
+section {
+  margin-top: 24px;
+}
+
+/* ========================================
+   ABAS DE NAVEGAÇÃO
+======================================== */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  margin-top: 0;
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.tab-btn:hover {
+  background-color: #d1d5db;
+}
+
+.tab-btn.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========================================
+   MENSAGENS DE STATUS
+======================================== */
+
+#message {
+  margin: 16px 0 0;
+  min-height: 20px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+#message.erro {
+  color: #dc2626;
+}
+
+/* ========================================
+   FORMULÁRIOS
+======================================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* ========================================
+   BOTÕES - ESTILO GERAL
+======================================== */
+
+button {
+  margin-top: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-cadastrar {
+  background-color: #2563eb;
+  color: white;
+}
+
+.btn-cadastrar:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-atualizar-lista {
+  background-color: #64748b;
+  color: white;
+}
+
+.btn-atualizar-lista:hover {
+  background-color: #475569;
+}
+
+.btn-editar {
+  background-color: #2563eb;
+  color: white;
+}
+
+.btn-editar:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-processando {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.btn-processando:hover {
+  background-color: #d97706;
+}
+
+.btn-concluida {
+  background-color: #16a34a;
+  color: white;
+}
+
+.btn-concluida:hover {
+  background-color: #15803d;
+}
+
+.btn-excluir {
+  background-color: #dc2626;
+  color: white;
+}
+
+.btn-excluir:hover {
+  background-color: #b91c1c;
+}
+
+.btn-salvar {
+  background-color: #2563eb;
+  color: white;
+}
+
+.btn-salvar:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-cancelar {
+  background-color: #e5e7eb;
+  color: #333;
+}
+
+.btn-cancelar:hover {
+  background-color: #d1d5db;
+}
+
+/* ========================================
+   CARDS DE LISTAGEM (TAREFAS E PRODUTOS)
+======================================== */
+
+.card {
+  margin-top: 12px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.card p {
+  margin: 4px 0;
+}
+
+.card button {
+  margin-right: 8px;
+}
+
+/* ========================================
+   MODAIS DE EDIÇÃO
+======================================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.65);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-conteudo {
+  background-color: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal h2 {
+  color: #333;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-form label {
+  font-weight: bold;
+  color: #444;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.modal-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+}
+
+.modal-acoes {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.modal-acoes button {
+  flex: 1;
+  margin-top: 0;
+  padding: 12px 8px;
+}
